@@ -247,7 +247,7 @@ impl GrandSlam {
     }
 
     fn base_headers(
-        client_info: &AnisetteClientInfo,
+        _client_info: &AnisetteClientInfo,
         sms: bool,
     ) -> Result<reqwest::header::HeaderMap, Report> {
         let mut headers = reqwest::header::HeaderMap::new();
@@ -260,15 +260,17 @@ impl GrandSlam {
         }
         headers.insert(
             "X-Mme-Client-Info",
-            HeaderValue::from_str(&client_info.client_info)?,
-        );
+            HeaderValue::from_static(
+                "<MacBookAir10,1> <Mac OS X;27.3;26C5035r> <com.apple.AuthKit/1 (com.apple.akd/1.0)>",
+    ),
+);
         headers.insert(
             "User-Agent",
             HeaderValue::from_str(&client_info.user_agent)?,
         );
         headers.insert(
             "X-Xcode-Version",
-            HeaderValue::from_static("27.0 (27A5218g)"),
+            HeaderValue::from_static("akd/1.0 CFNetwork/3896.300.31 Darwin/27.3.0"),
         );
         headers.insert(
             "X-Apple-App-Info",
